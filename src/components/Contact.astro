@@ -1,0 +1,22 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getProfile } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+---
+<section id="contact" class="section contact" data-morph="3" data-dim="0.8">
+  <div class="wrap">
+    <p class="kicker" data-reveal>/contact</p>
+    <h2 class="h2 slogan" data-split-scroll>{s['contact.title'].split('\n').map((line) => <span class="slogan-line">{line}</span>)}</h2>
+    <p class="lead" data-reveal>{s['contact.lead']}</p>
+    <div class="contact-actions" data-reveal>
+      <a class="btn primary" href={p.links.linkedin} target="_blank" rel="noopener noreferrer me">{s['contact.linkedin']} ↗</a>
+      <!-- Email 以反轉 base64 片段存放，點擊才組回，原始碼沒有可爬的地址 -->
+      <button class="btn" type="button" data-email={JSON.stringify(p.links.email)}
+        data-copy={s['contact.copy']} data-copied={s['contact.copied']}>{s['contact.email']}</button>
+    </div>
+  </div>
+</section>

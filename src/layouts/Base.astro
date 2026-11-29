@@ -1,0 +1,117 @@
+---
+import 'lenis/dist/lenis.css';
+import '../styles/global.css';
+import { t, PATHS, HTML_LANG, LANGS, type Lang } from '../i18n/ui';
+import { getProfile } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
+const site = Astro.site ?? new URL('https://example.com');
+const url = (l: Lang) => new URL(PATHS[l], site).href;
+const ogImage = new URL('/og.png', site).href;
+const description = p.tagline;
+
+const nav = [
+  ['#about', s['nav.about']],
+  ['#journey', s['nav.journey']],
+  ['#capabilities', s['nav.skills']],
+  ['#work', s['nav.work']],
+  ['#contact', s['nav.contact']],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  alternateName: p.name_local || undefined,
+  jobTitle: 'Senior Analytics Engineer',
+  url: url(lang),
+  sameAs: [p.links.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sun Yat-sen University' },
+  knowsLanguage: ['yue', 'cmn', 'en'],
+};
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{s['meta.title']}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="zh-Hant" href={url('zh-hant')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <meta name="theme-color" content="#05060b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={s['meta.title']} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_HK'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href={lang === 'en'
+        ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@500;600;700;800&display=swap'
+        : 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Archivo:wght@500;600;700;800&display=swap'}
+    />
+    <!-- 動效偏好要在第一次繪製前套上，避免閃一下 -->
+    <script is:inline>
+      // 使用者按過開關就照開關；沒按過就跟系統的「減少動態效果」
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('motion'); } catch (e) {}
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (saved === 'off' || (saved !== 'on' && reduced)) document.documentElement.dataset.motion = 'off';
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{s.skip}</a>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="nebula" aria-hidden="true"></div>
+    <canvas id="cosmos" aria-hidden="true" data-shape={JSON.stringify(p.capabilities.axes.map((a) => a.shape))}></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="logo" href={PATHS[lang]}>
+        <span class="logo-mark">AZ</span><span>Ancent</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="tools">
+        <a class="pill" href={PATHS[other]} hreflang={HTML_LANG[other]} lang={HTML_LANG[other]}>{LANGS[other]}</a>
+        <button class="pill" type="button" data-motion-toggle
+          data-on={s['motion.on']} data-off={s['motion.off']} aria-pressed="true">
+          {s['motion.label']} <b>{s['motion.on']}</b>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <span>© {year} {lang === 'zh-hant' && p.name_local ? `${p.name_local} · ${p.name}` : p.name}</span>
+      <span>{s['footer.built']}</span>
+    </footer>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

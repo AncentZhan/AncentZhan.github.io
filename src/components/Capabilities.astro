@@ -1,0 +1,69 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getProfile } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+
+// 雷達只畫形狀：沒有刻度、沒有數值（F-SKL-010）
+const C = 210, R = 150, axes = p.capabilities.axes, n = axes.length;
+const pt = (i: number, r: number) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  return [C + Math.cos(a) * r, C + Math.sin(a) * r] as const;
+};
+const poly = (r: (i: number) => number) => axes.map((_, i) => pt(i, r(i)).map((v) => v.toFixed(1)).join(',')).join(' ');
+const rings = [0.33, 0.66, 1].map((k) => poly(() => R * k));
+const shape = poly((i) => R * axes[i].shape);
+const labels = axes.map((a, i) => {
+  const [x, y] = pt(i, R + 26);
+  const anchor = Math.abs(x - C) < 4 ? 'middle' : x > C ? 'start' : 'end';
+  return { x, y: y + 4, anchor, text: a.label };
+});
+// 掃描光束：一個 55° 的扇形，前緣朝上，整組繞圓心旋轉，只在能力多邊形內可見
+const SW = (55 * Math.PI) / 180, SR = R * 1.05;
+const sweep = `M${C},${C} L${(C - Math.sin(SW) * SR).toFixed(1)},${(C - Math.cos(SW) * SR).toFixed(1)} A${SR},${SR} 0 0 1 ${C},${C - SR} Z`;
+const uid = `radar-${lang}`;
+---
+<section id="capabilities" class="section" data-morph="2" data-dim="0.85">
+  <div class="wrap">
+    <p class="kicker" data-reveal>/capabilities</p>
+    <h2 class="h2" data-reveal>{s['skills.title']}<span class="outline">.</span></h2>
+    <div class="cap-grid">
+      <figure style="margin:0">
+        <svg class="radar" viewBox="-120 0 660 420" role="img" aria-label={axes.map((a) => a.label).join(', ')}>
+          <defs>
+            <clipPath id={`${uid}-clip`}><polygon points={shape} /></clipPath>
+            <linearGradient id={`${uid}-sweep`} gradientUnits="userSpaceOnUse"
+              x1={C - Math.sin(SW) * SR} y1={C - Math.cos(SW) * SR} x2={C} y2={C - SR}>
+              <stop offset="0" stop-color="#5ee7ff" stop-opacity="0" />
+              <stop offset="1" stop-color="#5ee7ff" stop-opacity="0.38" />
+            </linearGradient>
+          </defs>
+          {rings.map((r) => <polygon class="grid" points={r} />)}
+          <g clip-path={`url(#${uid}-clip)`} aria-hidden="true">
+            <g class="sweep">
+              <path d={sweep} fill={`url(#${uid}-sweep)`} />
+              <line x1={C} y1={C} x2={C} y2={C - SR} class="sweep-edge" />
+            </g>
+          </g>
+          {axes.map((_, i) => { const [x, y] = pt(i, R); return <line class="axis" x1={C} y1={C} x2={x} y2={y} />; })}
+          <polygon class="shape" points={shape} data-radar-shape />
+          {axes.map((a, i) => { const [x, y] = pt(i, R * a.shape); return <circle class="vertex" cx={x} cy={y} r="4" />; })}
+          {labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>)}
+        </svg>
+        <figcaption class="radar-note">{p.capabilities.note}</figcaption>
+      </figure>
+      <div class="stack">
+        <p class="h3">{s['skills.toolbox']}</p>
+        {p.stack.map((g) => (
+          <div class="stack-group">
+            <h3>{g.label}</h3>
+            <div class="chips" data-stagger>{g.items.map((it) => <span class="chip">{it}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

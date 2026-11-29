@@ -1,0 +1,98 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { t, type Lang } from '../i18n/ui';
+import { getProfile, fmtDate } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+
+// 有 public/photo.webp 就用照片，沒有就顯示字母徽章。
+// 用專案根目錄找：建置時元件會被編譯到暫存目錄，import.meta.url 不再指向 src
+const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', 'photo.webp'));
+
+const exp = p.journey.experience;
+const current = exp.filter((e) => e.kind === 'work' && e.to === 'now').at(-1);
+const edu = exp.filter((e) => e.kind === 'edu');
+
+// 標題用職稱（冒號前）
+const [role] = p.tagline.split(/[:：]\s*/);
+
+// 一句話介紹：把強調詞切出來，個別加底線
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const marks = p.intro.marks.filter(Boolean);
+const parts = marks.length
+  ? p.intro.text.split(new RegExp(`(${marks.map(esc).join('|')})`)).filter(Boolean)
+  : [p.intro.text];
+// 名字簽名：中文版先中文名，英文版先英文名
+const signature = lang === 'zh-hant' && p.name_local ? [p.name_local, p.name] : [p.name, p.name_local].filter(Boolean);
+
+// 專案亮點卡的顏色（依序）
+const hlColors = ['#a597ff', '#5ee7ff', '#ff6ad5', '#ffd36a'];
+---
+<section id="about" class="section about" data-morph="0" data-dim="0.35">
+  <div class="starfield" aria-hidden="true">
+    <span class="stars-far" data-speed="0.15"></span>
+    <span class="stars-mid" data-speed="0.4"></span>
+    <span class="stars-near" data-speed="0.75"></span>
+  </div>
+  <div class="wrap about-grid">
+    <div class="portrait" data-speed="0.12">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="orbit two" aria-hidden="true"></div>
+      <div class="portrait-frame">
+        {hasPhoto
+          ? <img src="/photo.webp" alt={s['photo.alt']} width="800" height="1000" loading="lazy" decoding="async" />
+          : <span class="portrait-mono" aria-hidden="true">AZ</span>}
+      </div>
+    </div>
+    <div>
+      <p class="kicker" data-reveal>{s['about.title']}</p>
+      <p class="about-name" data-reveal>
+        <span>{signature[0]}</span>{signature[1] && <span class="about-name-alt">{signature[1]}</span>}
+      </p>
+      <h2 class="h2 about-role" data-reveal>{role}</h2>
+      {p.intro.text && (
+        <p class="about-intro" data-reveal data-intro>
+          {parts.map((seg) => (marks.includes(seg) ? <mark>{seg}</mark> : seg))}
+        </p>
+      )}
+      <dl class="facts">
+        {current && (
+          <div class="fact" data-reveal>
+            <dt>{s['about.now']}</dt>
+            <dd>{current.label}<small>{current.sub.join(' · ')}</small></dd>
+          </div>
+        )}
+        {edu.map((e) => (
+          <div class="fact" data-reveal>
+            <dt>{s['about.edu']}</dt>
+            <dd>{e.label}<small>{e.sub.join(' · ')} · {fmtDate(e.from, s.present).slice(0, 4)}–{fmtDate(e.to, s.present).slice(0, 4)}</small></dd>
+          </div>
+        ))}
+        <div class="fact" data-reveal>
+          <dt>{s['about.langs']}</dt>
+          <dd class="chips">{p.languages.map((l) => <span class="chip">{l.label} · {l.level}</span>)}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  {p.highlights.length > 0 && (
+    <div class="wrap about-block">
+      <p class="h3" data-reveal>{s['about.highlights']}</p>
+      <div class="hl-grid" data-stagger>
+        {p.highlights.map((h, i) => (
+          <article class="hl-card" style={`--c:${hlColors[i % hlColors.length]}`}>
+            <span class="hl-label">{h.label}</span>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+            {h.status && <span class="status">{h.status}</span>}
+          </article>
+        ))}
+      </div>
+    </div>
+  )}
+</section>

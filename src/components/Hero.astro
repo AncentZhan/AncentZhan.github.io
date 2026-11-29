@@ -1,0 +1,31 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getProfile } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+
+// 英文版：「Yongan (Ancent) Zhan」拆兩行（名字／英文名與姓）
+// 繁中版：中文名當主標題，英文全名縮小放第二行
+const m = p.name.match(/^(\S+)\s+(.*)$/);
+const zh = lang === 'zh-hant' && p.name_local;
+const [first, rest] = zh ? [p.name_local, p.name] : m ? [m[1], m[2]] : [p.name, ''];
+// 職稱：冒號前後分開，前段加粗
+const [role, focus] = p.tagline.split(/[:：]\s*/);
+---
+<section id="hero" class="section hero" data-morph="0" data-dim="0.9">
+  <div class="hero-bgword" aria-hidden="true" data-speed="-0.35">DATA</div>
+  <div class="hero-inner">
+    <p class="kicker" data-hero-fade>{s['hero.kicker']}</p>
+    <h1 class:list={['hero-name', { 'is-zh': zh }]} aria-label={zh ? `${p.name_local} ${p.name}` : p.name}>
+      <span class="line" data-split>{first}</span>
+      <span class="line accent" data-split>{rest}</span>
+    </h1>
+    <p class="hero-tagline" data-hero-fade>
+      <strong>{role}</strong>{focus && <> · {focus}</>}
+    </p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">{s['hero.scroll']}<i></i></div>
+</section>

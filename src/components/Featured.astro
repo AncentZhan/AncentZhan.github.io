@@ -1,0 +1,44 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getProfile } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+---
+<section id="work" class="section" data-morph="1" data-dim="0.3">
+  <div class="wrap">
+    <p class="kicker" data-reveal>/work</p>
+    <h2 class="h2" data-reveal>{s['work.title']}<span class="outline">.</span></h2>
+    <div class="work-list">
+      {p.featured.map((f, i) => {
+        // 成熟度是分號前那段（例如 Pre-launch），一定要留著；後段是補充說明
+        const [status, ...rest] = f.tag.split(/\s*[;；]\s*/);
+        return (
+        <article class="fcard" style={`z-index:${i + 1}`}>
+          <div class="fcard-text">
+            <span class="status">{status}</span>
+            <h3>{f.title}</h3>
+            {f.intro && <p class="fcard-intro">{f.intro}</p>}
+            {rest.length > 0 && <p class="fcard-tag">{rest.join(lang === 'en' ? '; ' : '；')}</p>}
+          </div>
+          <!-- 流程圖：由上而下，資料封包沿連線往下流。fan＝分流到各業務單位；loop＝回饋迴圈 -->
+          <ol class:list={['vflow', { 'has-loop': f.loop }]} aria-label={f.title}>
+            {f.flow.map((step, k) => (
+              <li class:list={['vstep', { 'is-hl': f.highlight.includes(k) }]} style={`--n:${k}`}>
+                <span class="vnode">{step}</span>
+              </li>
+            ))}
+            {f.fan.length > 0 && (
+              <li class="vstep vfan" style={`--n:${f.flow.length}`}>
+                <ul>{f.fan.map((x) => <li>{x}</li>)}</ul>
+              </li>
+            )}
+          </ol>
+        </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

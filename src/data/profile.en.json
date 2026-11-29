@@ -1,0 +1,429 @@
+{
+  "lang": "en",
+  "name": "Yongan (Ancent) Zhan",
+  "name_local": "湛永安",
+  "tagline": "Senior Analytics Engineer: Power BI reporting, automation and applied AI",
+  "intro": {
+    "text": "Trained in statistics and mathematics at Sun Yat-sen University, now building Power BI reporting, delivery automation and AI agents for business teams in Hong Kong. My project work spans public-sector BI, company-wide reporting standards, forecasting models and agents that plug into the BI development workflow.",
+    "marks": [
+      "statistics and mathematics",
+      "Power BI reporting",
+      "delivery automation",
+      "AI agents",
+      "public-sector BI",
+      "forecasting models"
+    ]
+  },
+  "highlights": [
+    {
+      "label": "Public sector",
+      "title": "BI for Hong Kong Police and Macau Tourism",
+      "text": "Multi-dimensional crime distribution and internal misconduct analysis for the Hong Kong Police Force (IMIS); dashboards on economic indicators, tourist attractions, dining and hotel preferences for the Macau Tourist Office.",
+      "status": "Delivered"
+    },
+    {
+      "label": "Enterprise reporting",
+      "title": "Power BI across every business unit",
+      "text": "Led requirement intake and delivered end-to-end BI for Finance, Sales & Brand, Manufacturing, HR and Executive teams, on one standard: PBIP projects, Databricks pipelines and CI/CD to Fabric.",
+      "status": "In production"
+    },
+    {
+      "label": "AI agents & LLM",
+      "title": "AI agents inside the BI workflow",
+      "text": "A review agent that feeds findings into CI/CD, a coding agent on the Power BI Modeling MCP, and the company-wide BI Chatbot (LLM + RAG), whose development I led, with security-aware access control.",
+      "status": ""
+    },
+    {
+      "label": "Forecasting & ML",
+      "title": "Forecasts for supply planning",
+      "text": "Led an inventory-aware replenishment forecasting project for a mainland-China manufacturing subsidiary, and built brand forecasting with an FRM model and causal inference for safety-stock planning.",
+      "status": "Delivered"
+    }
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/ancent-zhan/",
+    "email": [
+      "M25heW5haHo=",
+      "bmMudWRlLnVzeXMuM2xpYW0="
+    ]
+  },
+  "capabilities": {
+    "note": "Relative depth, derived from delivered work",
+    "axes": [
+      {
+        "label": "BI & Visualization",
+        "shape": 1.0
+      },
+      {
+        "label": "Machine Learning",
+        "shape": 0.9
+      },
+      {
+        "label": "Data Engineering",
+        "shape": 0.82
+      },
+      {
+        "label": "AI & Agents",
+        "shape": 0.76
+      },
+      {
+        "label": "Project Management",
+        "shape": 0.68
+      },
+      {
+        "label": "Training & Mentoring",
+        "shape": 0.68
+      }
+    ]
+  },
+  "journey": {
+    "experience": [
+      {
+        "kind": "edu",
+        "label": "Sun Yat-sen University",
+        "sub": [
+          "BSc Statistics, Minor Finance",
+          "MSc Mathematics"
+        ],
+        "from": "2013-09",
+        "to": "2022-06",
+        "light": false
+      },
+      {
+        "kind": "work",
+        "label": "E-surfing IoT (China Telecom)",
+        "sub": [
+          "Data Analyst"
+        ],
+        "from": "2022-07",
+        "to": "2023-03",
+        "light": false
+      },
+      {
+        "kind": "work",
+        "label": "Freelance",
+        "sub": [
+          "Data Analyst (Freelance)"
+        ],
+        "from": "2023-04",
+        "to": "2023-12",
+        "light": true
+      },
+      {
+        "kind": "work",
+        "label": "Fanruan (Hong Kong)",
+        "sub": [
+          "BI Project Engineer"
+        ],
+        "from": "2024-01",
+        "to": "2024-07",
+        "light": false
+      },
+      {
+        "kind": "work",
+        "label": "Duraflex Hong Kong",
+        "sub": [
+          "Senior Analytics Engineer",
+          "Promoted from BI Engineer"
+        ],
+        "from": "2024-08",
+        "to": "now",
+        "light": false
+      }
+    ],
+    "projects": [
+      {
+        "label": "Financial BI",
+        "from": "2022-10",
+        "to": "2023-03"
+      },
+      {
+        "label": "HK Police BI",
+        "from": "2024-03",
+        "to": "2024-05"
+      },
+      {
+        "label": "Macau Tourism BI",
+        "from": "2024-03",
+        "to": "2024-07"
+      },
+      {
+        "label": "Departmental BI reports",
+        "from": "2024-08",
+        "to": "now"
+      },
+      {
+        "label": "Data ETL & pipelines",
+        "from": "2024-08",
+        "to": "now"
+      },
+      {
+        "label": "Agentic BI",
+        "from": "2025-10",
+        "to": "now"
+      },
+      {
+        "label": "Intelligent forecast",
+        "from": "2026-08",
+        "to": "2026-10"
+      },
+      {
+        "label": "Invoice extraction",
+        "from": "2026-10",
+        "to": "now"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2019-08",
+        "label": "MSc by recommendation"
+      },
+      {
+        "date": "2022-10",
+        "label": "First BI project"
+      },
+      {
+        "date": "2025-10",
+        "label": "First AI project"
+      },
+      {
+        "date": "2026-07",
+        "label": "Promoted to Senior"
+      }
+    ],
+    "certificates": [
+      {
+        "date": "2016-02",
+        "label": "MCM"
+      },
+      {
+        "date": "2023-10",
+        "label": "CDA"
+      },
+      {
+        "date": "2025-06",
+        "label": "Azure DS & DA"
+      },
+      {
+        "date": "2026-09",
+        "label": "Azure DE"
+      }
+    ]
+  },
+  "featured": [
+    {
+      "title": "Agentic BI, from blueprint to build",
+      "intro": "A blueprint agent, contributed to the team knowledge base, generates report-layout prototypes from requirement documents. A coding agent, configured on the Power BI Modeling MCP in Claude Code, analyzes data models and DAX. A review agent evaluates BI project quality and feeds findings into the CI/CD pipeline. The end-to-end flow with an automated review gate is a design prototype.",
+      "flow": [
+        "Requirements",
+        "Blueprint agent",
+        "Coding agent (MCP)",
+        "Review agent",
+        "CI/CD"
+      ],
+      "fan": [],
+      "tag": "Blueprint, coding and review agents in use; end-to-end flow in prototype",
+      "loop": false,
+      "highlight": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Power BI delivery pipeline",
+      "intro": "Led requirement intake and delivered end-to-end BI solutions across business units. Azure Databricks pipelines integrate ERP, Excel and API sources; dimensional models, semantic layers and RLS security models follow one standard; each report is a PBIP project in its own Azure DevOps repository, published to Fabric through CI/CD.",
+      "flow": [
+        "Databricks gold",
+        "Semantic model + RLS",
+        "PBIP repo + CI/CD"
+      ],
+      "fan": [
+        "Finance",
+        "Sales",
+        "Manufacturing",
+        "HR",
+        "Executive"
+      ],
+      "tag": "In production across business units",
+      "loop": false,
+      "highlight": []
+    },
+    {
+      "title": "Invoice extraction agent",
+      "intro": "Leading accuracy optimization for a teammate-built VLM invoice-extraction service: built a ground-truth evaluation set, layered business-rule prompts and image preprocessing, and benchmarked Qwen vision-language models on vLLM to select the serving model.",
+      "flow": [
+        "OA system",
+        "Image preprocessing",
+        "Qwen VLM on vLLM",
+        "Structured fields"
+      ],
+      "fan": [],
+      "tag": "Pre-launch; on-premises GPU, built with a teammate, leading accuracy optimization",
+      "loop": true,
+      "highlight": []
+    }
+  ],
+  "more": [
+    {
+      "title": "Power BI usage data",
+      "status": "In production"
+    },
+    {
+      "title": "Report UX design",
+      "status": "In production"
+    },
+    {
+      "title": "SharePoint team hub",
+      "status": "In use"
+    },
+    {
+      "title": "Applied ML & forecasting",
+      "status": "Delivered"
+    },
+    {
+      "title": "Speaker, trainer, mentor",
+      "status": "Ongoing"
+    }
+  ],
+  "stack": [
+    {
+      "label": "AI & agents",
+      "items": [
+        "Claude Code",
+        "Codex",
+        "Vibe coding",
+        "MCP",
+        "RAG",
+        "VLM / vLLM"
+      ]
+    },
+    {
+      "label": "Reporting & UX",
+      "items": [
+        "Power BI",
+        "Tableau",
+        "FineBI",
+        "Themes & templates"
+      ]
+    },
+    {
+      "label": "Semantic layer",
+      "items": [
+        "DAX",
+        "RLS",
+        "Dimensional models",
+        "PBIP / TMDL",
+        "Metadata"
+      ]
+    },
+    {
+      "label": "Data platform",
+      "items": [
+        "Databricks",
+        "Delta Lake",
+        "Fabric",
+        "SQL Server",
+        "PySpark"
+      ]
+    },
+    {
+      "label": "Machine learning",
+      "items": [
+        "Causal inference",
+        "DML",
+        "XGBoost",
+        "Multiple regression",
+        "Time series",
+        "Computer vision"
+      ]
+    },
+    {
+      "label": "Delivery",
+      "items": [
+        "Azure DevOps",
+        "CI/CD",
+        "Boards",
+        "SharePoint"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "top": "Databricks",
+      "name": "Data Engineer Associate",
+      "full": "Microsoft Certified: Azure Databricks Data Engineer Associate",
+      "year": "2026",
+      "href": "https://learn.microsoft.com/api/credentials/share/en-us/YonganZhan-0711/64B0B4025EFD2CD6?sharingId=6D77509707537374"
+    },
+    {
+      "top": "Azure",
+      "name": "Data Scientist Associate",
+      "full": "Microsoft Certified: Azure Data Scientist Associate",
+      "year": "2025",
+      "href": "https://learn.microsoft.com/api/credentials/share/en-us/YonganZhan-0711/922C67CA9E71354?sharingId=6D77509707537374"
+    },
+    {
+      "top": "Power BI",
+      "name": "Data Analyst Associate",
+      "full": "Microsoft Certified: Power BI Data Analyst Associate",
+      "year": "2025",
+      "href": "https://learn.microsoft.com/api/credentials/share/en-us/YonganZhan-0711/2127F7A869BDD94?sharingId=6D77509707537374"
+    },
+    {
+      "top": "CDA",
+      "name": "Certified Data Analyst (Level 1)",
+      "full": "CDA Certified Data Analyst (Level 1)",
+      "year": "2023",
+      "href": "https://www.linkedin.com/in/ancent-zhan-9b5211b1/details/certifications/1750777837268/single-media-viewer/?profileId=ACoAABezxVkB7v4GWmhoKuGs88yu0F4TBFFg8qo"
+    }
+  ],
+  "publications": [
+    {
+      "citation": "Clustering of lifestyle risk factors in relation to suicidal thoughts and behaviors in young adolescents: a cross-national study of 45 low- and middle-income countries",
+      "venue": "BMC Global Public Health",
+      "year": "2024",
+      "role": "Co-author",
+      "href": "https://doi.org/10.1186/s44263-024-00055-4",
+      "kind": "paper"
+    },
+    {
+      "citation": "Is a low FODMAP diet beneficial for patients with inflammatory bowel disease? A meta-analysis and systematic review",
+      "venue": "Clinical Nutrition",
+      "year": "2018",
+      "role": "Second author",
+      "href": "https://doi.org/10.1016/j.clnu.2017.05.019",
+      "kind": "paper"
+    },
+    {
+      "citation": "Research on single-line Lidar grid image registration algorithm based on structure information and image features",
+      "venue": "Master thesis, Sun Yat-sen University",
+      "year": "2022",
+      "role": "Author",
+      "href": "",
+      "kind": "paper"
+    },
+    {
+      "citation": "Honorable Mention",
+      "venue": "Mathematical Contest In Modeling, MCM/ICM",
+      "year": "2016",
+      "role": "Award",
+      "href": "",
+      "kind": "award"
+    }
+  ],
+  "languages": [
+    {
+      "label": "Cantonese",
+      "level": "Native"
+    },
+    {
+      "label": "Mandarin",
+      "level": "Native"
+    },
+    {
+      "label": "English",
+      "level": "Professional"
+    }
+  ]
+}

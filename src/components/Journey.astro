@@ -1,0 +1,64 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getProfile, fmtDate } from '../data/load';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = getProfile(lang);
+const j = p.journey;
+
+type Kind = 'edu' | 'work' | 'project' | 'milestone' | 'cert';
+type Item = { kind: Kind; from: string; to?: string; title: string; sub: string[]; light?: boolean };
+const order: Record<Kind, number> = { edu: 0, work: 1, project: 2, milestone: 3, cert: 4 };
+const items: Item[] = [
+  ...j.experience.map((e) => ({ kind: e.kind as Kind, from: e.from, to: e.to, title: e.label, sub: e.sub, light: e.light })),
+  ...j.projects.map((x) => ({ kind: 'project' as const, from: x.from, to: x.to, title: x.label, sub: [] })),
+  ...j.milestones.map((x) => ({ kind: 'milestone' as const, from: x.date, title: x.label, sub: [] })),
+  ...j.certificates.map((x) => ({ kind: 'cert' as const, from: x.date, title: x.label, sub: [] })),
+].sort((a, b) => a.from.localeCompare(b.from) || order[a.kind] - order[b.kind]);
+
+const kindLabel: Record<Kind, string> = {
+  edu: s['kind.edu'], work: s['kind.work'], project: s['kind.project'],
+  milestone: s['kind.milestone'], cert: s['kind.cert'],
+};
+const when = (it: Item) =>
+  it.to ? `${fmtDate(it.from, s.present)} — ${fmtDate(it.to, s.present)}` : fmtDate(it.from, s.present);
+const kinds = (Object.keys(kindLabel) as Kind[]).filter((k) => items.some((it) => it.kind === k));
+---
+<section id="journey" class="section journey" data-morph="0" data-dim="0.35">
+  <div class="wrap journey-head">
+    <p class="kicker" data-reveal>{fmtDate(items[0].from, s.present).slice(0, 4)} — {s.present}</p>
+    <h2 class="h2" data-reveal>{s['journey.title']}<span class="outline">.</span></h2>
+    <p class="lead" data-reveal>{s['journey.lead']}</p>
+    <ul class="jlegend" data-reveal>
+      {kinds.map((k) => <li class={`k-${k}`}>{kindLabel[k]}</li>)}
+      <li class="jlegend-note">{s['journey.center']}</li>
+    </ul>
+  </div>
+
+  <!-- 詞雲星系：越早越靠近核心。點擊任一詞 → 飛到眼前展開；JS 關閉時是一般的時間序列表 -->
+  <div class="jgalaxy" data-galaxy>
+    <p class="jhint" aria-hidden="true">{s['journey.hint']}</p>
+    <ol class="jnodes">
+      {items.map((it, i) => (
+        <li class:list={['jnode', `k-${it.kind}`, { 'is-light': it.light }]} data-i={i}>
+          <button type="button" class="jnode-btn">
+            <span class="jnode-title">{it.title}</span>
+            <span class="jnode-year">{it.from.slice(0, 4)}</span>
+          </button>
+          <div class="jdetail">
+            <span class="jdetail-kind">{kindLabel[it.kind]}</span>
+            <time class="jdetail-date">{when(it)}</time>
+            {it.sub.length > 0 && <ul>{it.sub.map((x) => <li>{x}</li>)}</ul>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="jcontrols" aria-live="polite">
+      <button type="button" class="pill" data-galaxy-prev>← {s['journey.prev']}</button>
+      <button type="button" class="pill" data-galaxy-close>{s['journey.close']}</button>
+      <button type="button" class="pill" data-galaxy-next>{s['journey.next']} →</button>
+    </div>
+  </div>
+</section>
