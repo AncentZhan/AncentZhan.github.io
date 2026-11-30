@@ -18,6 +18,7 @@ const touch = window.matchMedia('(hover: none)').matches;
 // ───────────── 不受動效開關影響的功能 ─────────────
 initMotionToggle();
 initCopy();
+initFolio();
 initHeader();
 
 if (motionOff) {
@@ -272,6 +273,36 @@ function initCopy() {
         if (v) window.getSelection()?.selectAllChildren(v);
       }
     });
+  });
+}
+
+// ───────────── 作品集：每個主題一條橫向滑動列 ─────────────
+function initFolio() {
+  document.querySelectorAll<HTMLElement>('[data-folio]').forEach((row) => {
+    const track = row.querySelector<HTMLElement>('.folio-track');
+    const [prev, next] = Array.from(row.querySelectorAll<HTMLButtonElement>('.folio-nav'));
+    if (!track || !prev || !next) return;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      track.classList.toggle('at-end', track.scrollLeft >= max);
+    };
+    const step = () => {
+      const li = track.querySelector('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return li ? li.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: motionOff ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    // 觸控板左右滑：不讓 Lenis（只管直向）吃掉橫向手勢；直向滾輪照常捲頁面
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
   });
 }
 

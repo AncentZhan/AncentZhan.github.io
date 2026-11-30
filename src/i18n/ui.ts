@@ -42,6 +42,8 @@ const en = {
   'skills.toolbox': 'Toolbox',
   'work.title': 'Featured work',
   'work.more': 'More work',
+  'folio.prev': 'Previous',
+  'folio.next': 'Next',
   'cred.title': 'Credentials',
   'cred.certs': 'Certifications',
   'cred.pubs': 'Publications & awards',
@@ -57,6 +59,10 @@ const en = {
   'contact.copied': 'Copied',
   'footer.built': 'Built with Astro, GSAP, Lenis & Three.js',
   'photo.alt': 'Portrait of Yongan (Ancent) Zhan',
+  'life.caption': 'Off the clock',
+  'life.alt1': 'Yongan (Ancent) Zhan in an indoor garden',
+  'life.alt2': 'Yongan (Ancent) Zhan on a university campus',
+  'life.alt3': 'Yongan (Ancent) Zhan waving on a beach',
 };
 
 const zh: typeof en = {
@@ -94,7 +100,9 @@ const zh: typeof en = {
   'skills.title': '能力',
   'skills.toolbox': '工具箱',
   'work.title': '代表作品',
-  'work.more': '更多作品',
+  'work.more': '更多工作內容',
+  'folio.prev': '上一張',
+  'folio.next': '下一張',
   'cred.title': '資歷',
   'cred.certs': '證照',
   'cred.pubs': '著作與獎項',
@@ -109,6 +117,10 @@ const zh: typeof en = {
   'contact.copied': '已複製',
   'footer.built': '以 Astro、GSAP、Lenis 與 Three.js 打造',
   'photo.alt': '湛永安的照片',
+  'life.caption': '工作之外',
+  'life.alt1': '湛永安在室內花園的生活照',
+  'life.alt2': '湛永安在大學校園的生活照',
+  'life.alt3': '湛永安在海邊揮手的生活照',
 };
 
 export const ui: Record<Lang, typeof en> = { en, 'zh-hant': zh };

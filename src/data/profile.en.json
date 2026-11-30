@@ -12,7 +12,8 @@
       "AI agents",
       "public-sector BI",
       "forecasting models"
-    ]
+    ],
+    "more": "Holds Microsoft certifications in Power BI, Azure data science and Azure Databricks data engineering. Leads requirements gathering and end-to-end BI delivery on one standard: PBIP projects, Databricks pipelines, CI/CD to Fabric and RLS security models. Also designs and delivers Power BI development training and mentors junior colleagues."
   },
   "highlights": [
     {
@@ -265,24 +266,170 @@
   ],
   "more": [
     {
-      "title": "Power BI usage data",
-      "status": "In production"
+      "title": "Report portfolio",
+      "status": "In production",
+      "detail": "Designed Power BI report layouts, navigation and interaction flows on standard themes and templates, so reports for sales, production and management teams look and behave consistently. RLS security models keep data secure: each department and each person sees only the data they are authorized to see.",
+      "note": "Data, names and logos in the previews are masked.",
+      "wide": true,
+      "gallery": [
+        {
+          "label": "Sales & orders",
+          "items": [
+            {
+              "src": "portfolio/r4-01.webp",
+              "caption": "Sales analysis system",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-03.webp",
+              "caption": "Product analysis",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-02.webp",
+              "caption": "Global sales report",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-05.webp",
+              "caption": "Order tracking",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-09.webp",
+              "caption": "Key account report",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-10.webp",
+              "caption": "Business development order insights",
+              "status": ""
+            }
+          ]
+        },
+        {
+          "label": "Brand & product",
+          "items": [
+            {
+              "src": "portfolio/r4-04.webp",
+              "caption": "Brand management",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-06.webp",
+              "caption": "Outsourcing analysis",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-07.webp",
+              "caption": "Sustainability growth",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r4-08.webp",
+              "caption": "Color approval analysis",
+              "status": ""
+            }
+          ]
+        },
+        {
+          "label": "Production & operations",
+          "items": [
+            {
+              "src": "portfolio/r5-01.webp",
+              "caption": "Production management",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r5-02.webp",
+              "caption": "Morning report",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r5-03.webp",
+              "caption": "Performance assessment",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r5-04.webp",
+              "caption": "Project portfolio tracker",
+              "status": ""
+            }
+          ]
+        },
+        {
+          "label": "Finance & management",
+          "items": [
+            {
+              "src": "portfolio/r6-01.webp",
+              "caption": "Financial report",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r6-04.webp",
+              "caption": "Wealth portfolio monitor",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r6-02.webp",
+              "caption": "Factory financial report",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r6-05.webp",
+              "caption": "HR analysis",
+              "status": ""
+            }
+          ]
+        },
+        {
+          "label": "Data monitoring",
+          "items": [
+            {
+              "src": "portfolio/r4-11.webp",
+              "caption": "Data health",
+              "status": ""
+            },
+            {
+              "src": "portfolio/r6-03.webp",
+              "caption": "Power BI monitoring",
+              "status": ""
+            }
+          ]
+        }
+      ]
     },
     {
-      "title": "Report UX design",
-      "status": "In production"
+      "title": "Data governance",
+      "status": "In production",
+      "detail": "Established the team's Power BI development standards: report templates, documentation and review criteria, one Azure DevOps repository per report under domain-based naming, and shared RLS patterns. Built an incrementally refreshed usage table from the Power BI activity-log API and HR records, feeding the Power BI Monitoring report and its user-activity scoring.",
+      "note": "",
+      "wide": false,
+      "gallery": []
     },
     {
       "title": "SharePoint team hub",
-      "status": "In use"
+      "status": "In use",
+      "detail": "Designed and built a centralized Data Science portal on SharePoint for weekly reporting, project tracking and the team knowledge base.",
+      "note": "",
+      "wide": false,
+      "gallery": []
     },
     {
       "title": "Applied ML & forecasting",
-      "status": "Delivered"
+      "status": "Delivered",
+      "detail": "Integrated machine-learning results (word embedding and K-means clustering) into Power BI for pricing guidance. Built brand forecasting with an FRM model and causal inference for safety-stock planning, later extended with a tiered machine-learning approach (PoC).",
+      "note": "",
+      "wide": false,
+      "gallery": []
     },
     {
       "title": "Speaker, trainer, mentor",
-      "status": "Ongoing"
+      "status": "Ongoing",
+      "detail": "Presented BI updates to European and American managers at the R&D annual meeting; co-presented the team's BI capabilities to an international partner with a live demo; designed and delivered a multi-week Power BI development training programme; mentors a junior team member on BI development.",
+      "note": "",
+      "wide": false,
+      "gallery": []
     }
   ],
   "stack": [

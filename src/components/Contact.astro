@@ -22,6 +22,15 @@ const items = [
     <p class="kicker" data-reveal>/contact</p>
     <h2 class="h2 slogan" data-split-scroll>{s['contact.title'].split('\n').map((line) => <span class="slogan-line">{line}</span>)}</h2>
     <p class="lead" data-reveal>{s['contact.lead']}</p>
+    <!-- 生活照：放在標語與聯絡方式之間，讓聯絡區多一點人味 -->
+    <figure class="life" data-reveal>
+      <span class="life-pics">
+        {[1, 2, 3].map((n) => (
+          <img src={`/life-${n}.webp`} alt={s[`life.alt${n}` as 'life.alt1']} width="400" height="500" loading="lazy" decoding="async" />
+        ))}
+      </span>
+      <figcaption class="mono">{s['life.caption']}</figcaption>
+    </figure>
     <ul class="contact-grid" data-reveal>
       {items.map((x) => (
         <li class={`cc cc-${x.key}`}>

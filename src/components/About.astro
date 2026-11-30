@@ -1,6 +1,4 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import { t, type Lang } from '../i18n/ui';
 import { getProfile, fmtDate } from '../data/load';
 
@@ -8,10 +6,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const p = getProfile(lang);
-
-// 有 public/photo.webp 就用照片，沒有就顯示字母徽章。
-// 用專案根目錄找：建置時元件會被編譯到暫存目錄，import.meta.url 不再指向 src
-const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', 'photo.webp'));
 
 const exp = p.journey.experience;
 const current = exp.filter((e) => e.kind === 'work' && e.to === 'now').at(-1);
@@ -38,27 +32,24 @@ const hlColors = ['#a597ff', '#5ee7ff', '#ff6ad5', '#ffd36a'];
     <span class="stars-mid" data-speed="0.4"></span>
     <span class="stars-near" data-speed="0.75"></span>
   </div>
+  <!-- 不放大頭照：上方名字＋職稱整行；下方左欄一句話介紹、右欄現職／學歷／語言資料卡 -->
+  <div class="wrap about-head">
+    <p class="kicker" data-reveal>{s['about.title']}</p>
+    <p class="about-name" data-reveal>
+      <span>{signature[0]}</span>{signature[1] && <span class="about-name-alt">{signature[1]}</span>}
+    </p>
+    <h2 class="h2 about-role" data-reveal>{role}</h2>
+  </div>
   <div class="wrap about-grid">
-    <div class="portrait" data-speed="0.12">
-      <div class="orbit" aria-hidden="true"></div>
-      <div class="orbit two" aria-hidden="true"></div>
-      <div class="portrait-frame">
-        {hasPhoto
-          ? <img src="/photo.webp" alt={s['photo.alt']} width="800" height="1000" loading="lazy" decoding="async" />
-          : <span class="portrait-mono" aria-hidden="true">AZ</span>}
-      </div>
-    </div>
-    <div>
-      <p class="kicker" data-reveal>{s['about.title']}</p>
-      <p class="about-name" data-reveal>
-        <span>{signature[0]}</span>{signature[1] && <span class="about-name-alt">{signature[1]}</span>}
-      </p>
-      <h2 class="h2 about-role" data-reveal>{role}</h2>
+    <div class="about-lede">
       {p.intro.text && (
         <p class="about-intro" data-reveal data-intro>
           {parts.map((seg) => (marks.includes(seg) ? <mark>{seg}</mark> : seg))}
         </p>
       )}
+      {p.intro.more && <p class="about-more" data-reveal>{p.intro.more}</p>}
+    </div>
+    <div class="about-card">
       <dl class="facts">
         {current && (
           <div class="fact" data-reveal>
