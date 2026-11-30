@@ -2,41 +2,41 @@
   "lang": "zh-hant",
   "name": "Yongan (Ancent) Zhan",
   "name_local": "湛永安",
-  "tagline": "高級分析工程師：Power BI 報表、自動化與應用 AI",
+  "tagline": "高級分析工程師：Power BI 報表、自動化及應用 AI",
   "intro": {
-    "text": "中山大學統計與數學出身，現於香港為各業務團隊打造 Power BI 報表、交付自動化與 AI Agent。項目經驗橫跨公部門 BI、全公司報表標準、預測模型，以及接入 BI 開發流程的 Agent。",
+    "text": "中山大學統計與數學專業背景，現任職於香港，為業務團隊構建 Power BI 報表、交付自動化及 AI Agent。項目經驗涵蓋政府機構 BI、全公司報表標準、預測模型，以及與 BI 開發流程整合的 Agent。",
     "marks": [
       "統計與數學",
       "Power BI 報表",
       "交付自動化",
       "AI Agent",
-      "公部門 BI",
+      "政府機構 BI",
       "預測模型"
     ]
   },
   "highlights": [
     {
-      "label": "公部門",
-      "title": "香港警務處與澳門旅遊局的 BI",
-      "text": "為香港警務處（IMIS）做多維度的罪案分布與內部違紀分析；為澳門旅遊局製作經濟指標、旅遊景點、餐飲與酒店偏好的儀表板。",
+      "label": "政府機構",
+      "title": "香港及澳門政府機構 BI",
+      "text": "為香港警務處（IMIS）進行罪案分佈多維度分析及內部違紀分析；為澳門旅遊局開發經濟指標、旅遊景點、餐飲及酒店偏好等主題儀表板。",
       "status": "已交付"
     },
     {
       "label": "企業報表",
-      "title": "Power BI 覆蓋各業務單位",
-      "text": "主導需求收集，為財務、銷售與品牌、生產製造、人力資源及管理層交付端到端 BI，全部依同一套標準：PBIP 專案、Databricks 管線、經 CI/CD 發佈到 Fabric。",
+      "title": "Power BI 覆蓋各業務部門",
+      "text": "主導需求收集，為財務、銷售與品牌、生產、人力資源及管理層交付端到端 BI，統一採用 PBIP 項目、Databricks 數據管道及經 CI/CD 發佈至 Fabric 的標準。",
       "status": "已上線"
     },
     {
-      "label": "AI Agent 與 LLM",
-      "title": "把 AI Agent 放進 BI 工作流程",
-      "text": "審查 Agent 把結果回饋到 CI/CD；編碼 Agent 建在 Power BI Modeling MCP 上；並主導開發全公司的 BI Chatbot（LLM + RAG），含依權限控管的資料存取。",
+      "label": "AI Agent 與大語言模型",
+      "title": "AI Agent 融入 BI 工作流程",
+      "text": "審查 Agent 將結果回饋至 CI/CD；編碼 Agent 基於 Power BI Modeling MCP；主導開發全公司 BI Chatbot（LLM + RAG），具備基於權限的數據存取控制。",
       "status": ""
     },
     {
       "label": "預測與機器學習",
-      "title": "支援供應規劃的預測",
-      "text": "主導內地生產子公司的庫存感知補貨預測項目；並以 FRM 模型與因果推斷建立品牌預測，用於安全庫存規劃。",
+      "title": "供應計劃預測",
+      "text": "主導內地生產子公司結合庫存數據的補貨預測項目；以 FRM 模型及因果推斷構建品牌預測，支援安全庫存規劃。",
       "status": "已交付"
     }
   ],
@@ -48,10 +48,10 @@
     ]
   },
   "capabilities": {
-    "note": "相對深度，依已交付的工作推導",
+    "note": "能力相對深度，依實際交付工作評估",
     "axes": [
       {
-        "label": "BI 與視覺化",
+        "label": "BI 與數據可視化",
         "shape": 1.0
       },
       {
@@ -67,7 +67,7 @@
         "shape": 0.76
       },
       {
-        "label": "專案管理",
+        "label": "項目管理",
         "shape": 0.68
       },
       {
@@ -82,7 +82,7 @@
         "kind": "edu",
         "label": "中山大學",
         "sub": [
-          "統計學學士（輔修金融）",
+          "統計學學士（副修金融）",
           "數學碩士"
         ],
         "from": "2013-09",
@@ -153,7 +153,7 @@
         "to": "now"
       },
       {
-        "label": "數據 ETL 與管線",
+        "label": "數據 ETL 與管道",
         "from": "2024-08",
         "to": "now"
       },
@@ -168,7 +168,7 @@
         "to": "2026-10"
       },
       {
-        "label": "發票資料擷取",
+        "label": "發票數據提取",
         "from": "2026-10",
         "to": "now"
       }
@@ -176,7 +176,7 @@
     "milestones": [
       {
         "date": "2019-08",
-        "label": "推免攻讀碩士"
+        "label": "獲推薦免試攻讀碩士"
       },
       {
         "date": "2022-10",
@@ -212,8 +212,8 @@
   },
   "featured": [
     {
-      "title": "Agentic BI：從藍圖到建置",
-      "intro": "藍圖 Agent（貢獻給團隊知識庫）依需求文件產生報表版面原型；編碼 Agent 在 Claude Code 上配置 Power BI Modeling MCP，分析資料模型與 DAX；審查 Agent 評估 BI 項目品質，並把結果回饋到 CI/CD 管線。含自動審查關卡的端到端流程處於設計原型階段。",
+      "title": "Agentic BI：從藍圖到開發",
+      "intro": "藍圖 Agent 依據需求文件生成報表版面原型，並已貢獻至團隊知識庫；編碼 Agent 於 Claude Code 中配置 Power BI Modeling MCP，用於分析數據模型及 DAX；審查 Agent 評估 BI 項目質素，並將結果回饋至 CI/CD 流程。含自動審查關卡的端到端流程處於設計原型階段。",
       "flow": [
         "需求",
         "藍圖 Agent",
@@ -222,7 +222,7 @@
         "CI/CD"
       ],
       "fan": [],
-      "tag": "藍圖、編碼與審查 Agent 已在使用；端到端流程處於原型階段",
+      "tag": "藍圖、編碼及審查 Agent 已投入使用；端到端流程處於原型階段",
       "loop": false,
       "highlight": [
         1,
@@ -231,35 +231,35 @@
       ]
     },
     {
-      "title": "Power BI 交付管線",
-      "intro": "主導跨業務單位的需求收集，交付端到端 BI 解決方案。以 Azure Databricks 管線整合 ERP、Excel 與 API 資料源；維度模型、語意層與 RLS 安全模型依同一套標準；每份報表是獨立 Azure DevOps 版本庫中的 PBIP 專案，經 CI/CD 發佈到 Fabric。",
+      "title": "Power BI 交付流程",
+      "intro": "主導跨業務部門的需求收集，交付端到端 BI 方案：以 Azure Databricks 數據管道整合 ERP、Excel 及 API 數據源；維度模型、語義層及 RLS 安全模型遵循統一標準；每份報表均為獨立 Azure DevOps 代碼庫中的 PBIP 項目，經 CI/CD 發佈至 Fabric。",
       "flow": [
-        "Databricks gold 層",
-        "語意模型 + RLS",
-        "PBIP 版本庫 + CI/CD"
+        "Databricks Gold 層",
+        "語義模型 + RLS",
+        "PBIP 代碼庫 + CI/CD"
       ],
       "fan": [
         "財務",
         "銷售",
-        "生產製造",
+        "生產",
         "人力資源",
         "管理層"
       ],
-      "tag": "已在各業務單位上線運行",
+      "tag": "已於各業務部門上線運行",
       "loop": false,
       "highlight": []
     },
     {
-      "title": "發票擷取 Agent",
-      "intro": "為同事搭建的 VLM 發票擷取服務主導準確度優化：建立標準答案評估集，疊加業務規則提示詞與影像預處理，並在 vLLM 上比較 Qwen 視覺語言模型，選出上線用的模型。",
+      "title": "發票提取 Agent",
+      "intro": "主導同事所建 VLM 發票提取服務的準確度優化：建立標準答案評估集，分層引入業務規則提示詞及圖像預處理，並於 vLLM 上對比評測 Qwen 視覺語言模型，以選定部署模型。",
       "flow": [
         "OA 系統",
-        "影像預處理",
+        "圖像預處理",
         "Qwen VLM（以 vLLM 部署）",
-        "結構化欄位"
+        "結構化字段"
       ],
       "fan": [],
-      "tag": "上線前階段；本地 GPU 部署，與同事共同搭建，主導準確度優化",
+      "tag": "尚未上線；本地 GPU 部署，與同事共同搭建，主導準確度優化",
       "loop": true,
       "highlight": []
     }
@@ -274,7 +274,7 @@
       "status": "已上線"
     },
     {
-      "title": "SharePoint 團隊中心",
+      "title": "SharePoint 團隊站點",
       "status": "使用中"
     },
     {
@@ -304,11 +304,11 @@
         "Power BI",
         "Tableau",
         "FineBI",
-        "主題與範本"
+        "主題與模板"
       ]
     },
     {
-      "label": "語意層",
+      "label": "語義層",
       "items": [
         "DAX",
         "RLS",
@@ -333,7 +333,7 @@
         "因果推斷",
         "DML",
         "XGBoost",
-        "多元迴歸",
+        "多元回歸",
         "時間序列",
         "電腦視覺"
       ]
@@ -423,7 +423,7 @@
     },
     {
       "label": "英語",
-      "level": "專業工作水平"
+      "level": "工作語言"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "name_local": "湛永安",
   "tagline": "Senior Analytics Engineer: Power BI reporting, automation and applied AI",
   "intro": {
-    "text": "Trained in statistics and mathematics at Sun Yat-sen University, now building Power BI reporting, delivery automation and AI agents for business teams in Hong Kong. My project work spans public-sector BI, company-wide reporting standards, forecasting models and agents that plug into the BI development workflow.",
+    "text": "Trained in statistics and mathematics at Sun Yat-sen University; now builds Power BI reporting, delivery automation and AI agents for business teams in Hong Kong. Project experience spans public-sector BI, company-wide reporting standards, forecasting models and agents integrated into the BI development workflow.",
     "marks": [
       "statistics and mathematics",
       "Power BI reporting",
@@ -17,26 +17,26 @@
   "highlights": [
     {
       "label": "Public sector",
-      "title": "BI for Hong Kong Police and Macau Tourism",
-      "text": "Multi-dimensional crime distribution and internal misconduct analysis for the Hong Kong Police Force (IMIS); dashboards on economic indicators, tourist attractions, dining and hotel preferences for the Macau Tourist Office.",
+      "title": "Public-sector BI in Hong Kong and Macao",
+      "text": "Multi-dimensional analysis of crime distribution and internal misconduct for the Hong Kong Police Force (IMIS); dashboards covering economic indicators, tourist attractions, and dining and hotel preferences for the Macao Government Tourism Office.",
       "status": "Delivered"
     },
     {
       "label": "Enterprise reporting",
       "title": "Power BI across every business unit",
-      "text": "Led requirement intake and delivered end-to-end BI for Finance, Sales & Brand, Manufacturing, HR and Executive teams, on one standard: PBIP projects, Databricks pipelines and CI/CD to Fabric.",
+      "text": "Led requirements gathering and delivered end-to-end BI for Finance, Sales & Brand, Manufacturing, HR and Executive teams under a single standard: PBIP projects, Databricks pipelines and CI/CD deployment to Fabric.",
       "status": "In production"
     },
     {
       "label": "AI agents & LLM",
-      "title": "AI agents inside the BI workflow",
-      "text": "A review agent that feeds findings into CI/CD, a coding agent on the Power BI Modeling MCP, and the company-wide BI Chatbot (LLM + RAG), whose development I led, with security-aware access control.",
+      "title": "AI agents in the BI workflow",
+      "text": "A review agent that feeds findings into CI/CD and a coding agent on the Power BI Modeling MCP; led development of the company-wide BI Chatbot (LLM + RAG) with security-aware access control.",
       "status": ""
     },
     {
       "label": "Forecasting & ML",
       "title": "Forecasts for supply planning",
-      "text": "Led an inventory-aware replenishment forecasting project for a mainland-China manufacturing subsidiary, and built brand forecasting with an FRM model and causal inference for safety-stock planning.",
+      "text": "Led an inventory-aware replenishment forecasting project for a mainland China manufacturing subsidiary; built brand forecasts using an FRM model and causal inference to support safety-stock planning.",
       "status": "Delivered"
     }
   ],
@@ -48,7 +48,7 @@
     ]
   },
   "capabilities": {
-    "note": "Relative depth, derived from delivered work",
+    "note": "Relative depth, based on delivered work",
     "axes": [
       {
         "label": "BI & Visualization",
@@ -138,12 +138,12 @@
         "to": "2023-03"
       },
       {
-        "label": "HK Police BI",
+        "label": "Hong Kong Police BI",
         "from": "2024-03",
         "to": "2024-05"
       },
       {
-        "label": "Macau Tourism BI",
+        "label": "Macao Tourism BI",
         "from": "2024-03",
         "to": "2024-07"
       },
@@ -153,7 +153,7 @@
         "to": "now"
       },
       {
-        "label": "Data ETL & pipelines",
+        "label": "ETL & data pipelines",
         "from": "2024-08",
         "to": "now"
       },
@@ -163,7 +163,7 @@
         "to": "now"
       },
       {
-        "label": "Intelligent forecast",
+        "label": "Intelligent forecasting",
         "from": "2026-08",
         "to": "2026-10"
       },
@@ -176,7 +176,7 @@
     "milestones": [
       {
         "date": "2019-08",
-        "label": "MSc by recommendation"
+        "label": "Recommended for MSc admission"
       },
       {
         "date": "2022-10",
@@ -188,7 +188,7 @@
       },
       {
         "date": "2026-07",
-        "label": "Promoted to Senior"
+        "label": "Promoted to Senior Analytics Engineer"
       }
     ],
     "certificates": [
@@ -212,8 +212,8 @@
   },
   "featured": [
     {
-      "title": "Agentic BI, from blueprint to build",
-      "intro": "A blueprint agent, contributed to the team knowledge base, generates report-layout prototypes from requirement documents. A coding agent, configured on the Power BI Modeling MCP in Claude Code, analyzes data models and DAX. A review agent evaluates BI project quality and feeds findings into the CI/CD pipeline. The end-to-end flow with an automated review gate is a design prototype.",
+      "title": "Agentic BI: from blueprint to build",
+      "intro": "A blueprint agent (contributed to the team knowledge base) generates report-layout prototypes from requirements documents. A coding agent, configured with the Power BI Modeling MCP in Claude Code, analyzes data models and DAX. A review agent assesses BI project quality and feeds findings into the CI/CD pipeline. The end-to-end flow with an automated review gate is at the design-prototype stage.",
       "flow": [
         "Requirements",
         "Blueprint agent",
@@ -222,7 +222,7 @@
         "CI/CD"
       ],
       "fan": [],
-      "tag": "Blueprint, coding and review agents in use; end-to-end flow in prototype",
+      "tag": "Blueprint, coding and review agents in use; end-to-end flow at prototype stage",
       "loop": false,
       "highlight": [
         1,
@@ -232,9 +232,9 @@
     },
     {
       "title": "Power BI delivery pipeline",
-      "intro": "Led requirement intake and delivered end-to-end BI solutions across business units. Azure Databricks pipelines integrate ERP, Excel and API sources; dimensional models, semantic layers and RLS security models follow one standard; each report is a PBIP project in its own Azure DevOps repository, published to Fabric through CI/CD.",
+      "intro": "Led requirements gathering and delivered end-to-end BI solutions across business units. Azure Databricks pipelines integrate ERP, Excel and API sources; dimensional models, semantic layers and RLS security models follow a single standard; each report is a PBIP project in a dedicated Azure DevOps repository, published to Fabric via CI/CD.",
       "flow": [
-        "Databricks gold",
+        "Databricks gold layer",
         "Semantic model + RLS",
         "PBIP repo + CI/CD"
       ],
@@ -251,7 +251,7 @@
     },
     {
       "title": "Invoice extraction agent",
-      "intro": "Leading accuracy optimization for a teammate-built VLM invoice-extraction service: built a ground-truth evaluation set, layered business-rule prompts and image preprocessing, and benchmarked Qwen vision-language models on vLLM to select the serving model.",
+      "intro": "Leading accuracy optimization for a VLM invoice-extraction service built by a teammate: created a ground-truth evaluation set, added layered business-rule prompts and image preprocessing, and benchmarked Qwen vision-language models on vLLM to select the serving model.",
       "flow": [
         "OA system",
         "Image preprocessing",
@@ -259,7 +259,7 @@
         "Structured fields"
       ],
       "fan": [],
-      "tag": "Pre-launch; on-premises GPU, built with a teammate, leading accuracy optimization",
+      "tag": "Pre-launch; on-premises GPU, co-built with a teammate, leading accuracy optimization",
       "loop": true,
       "highlight": []
     }
@@ -405,7 +405,7 @@
     },
     {
       "citation": "Honorable Mention",
-      "venue": "Mathematical Contest In Modeling, MCM/ICM",
+      "venue": "Mathematical Contest in Modeling (MCM/ICM)",
       "year": "2016",
       "role": "Award",
       "href": "",
@@ -423,7 +423,7 @@
     },
     {
       "label": "English",
-      "level": "Professional"
+      "level": "Professional working proficiency"
     }
   ]
 }
