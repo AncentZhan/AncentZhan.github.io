@@ -31,7 +31,7 @@
       "label": "AI Agent 與大語言模型",
       "title": "AI Agent 融入 BI 工作流程",
       "text": "審查 Agent 將結果回饋至 CI/CD；編碼 Agent 基於 Power BI Modeling MCP；主導開發全公司 BI Chatbot（LLM + RAG），具備基於權限的數據存取控制。",
-      "status": ""
+      "status": "部分功能已上線"
     },
     {
       "label": "預測與機器學習",
@@ -42,10 +42,9 @@
   ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/ancent-zhan/",
-    "email": [
-      "M25heW5haHo=",
-      "bmMudWRlLnVzeXMuM2xpYW0="
-    ]
+    "email": "zhanyan3@mail3.sysu.edu.cn",
+    "whatsapp": "ancentcham",
+    "wechat": "AncentZhan"
   },
   "capabilities": {
     "note": "能力相對深度，依實際交付工作評估",

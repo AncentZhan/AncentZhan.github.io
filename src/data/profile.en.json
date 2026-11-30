@@ -31,7 +31,7 @@
       "label": "AI agents & LLM",
       "title": "AI agents in the BI workflow",
       "text": "A review agent that feeds findings into CI/CD and a coding agent on the Power BI Modeling MCP; led development of the company-wide BI Chatbot (LLM + RAG) with security-aware access control.",
-      "status": ""
+      "status": "Partly in production"
     },
     {
       "label": "Forecasting & ML",
@@ -42,10 +42,9 @@
   ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/ancent-zhan/",
-    "email": [
-      "M25heW5haHo=",
-      "bmMudWRlLnVzeXMuM2xpYW0="
-    ]
+    "email": "zhanyan3@mail3.sysu.edu.cn",
+    "whatsapp": "ancentcham",
+    "wechat": "AncentZhan"
   },
   "capabilities": {
     "note": "Relative depth, based on delivered work",

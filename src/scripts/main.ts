@@ -17,7 +17,7 @@ const touch = window.matchMedia('(hover: none)').matches;
 
 // ───────────── 不受動效開關影響的功能 ─────────────
 initMotionToggle();
-initEmail();
+initCopy();
 initHeader();
 
 if (motionOff) {
@@ -257,33 +257,21 @@ function initCosmos() {
   else window.addEventListener('load', idle, { once: true });
 }
 
-// ───────────── Email：點擊才組回地址 ─────────────
-function initEmail() {
-  const btn = $<HTMLButtonElement>('[data-email]');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    const [local, domain] = (JSON.parse(btn.dataset.email || '[]') as string[]).map((p) => atob(p).split('').reverse().join(''));
-    const addr = `${local}@${domain}`;
-    const wrap = document.createElement('span');
-    wrap.className = 'email-out';
-    const link = document.createElement('a');
-    link.href = `mailto:${addr}`;
-    link.textContent = addr;
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'pill';
-    copy.textContent = btn.dataset.copy || 'Copy';
-    copy.addEventListener('click', async () => {
+// ───────────── 聯絡方式：一鍵複製 ─────────────
+function initCopy() {
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(addr);
-        copy.textContent = btn.dataset.copied || 'Copied';
+        await navigator.clipboard.writeText(btn.dataset.copyText || '');
+        btn.textContent = btn.dataset.copied || 'Copied';
+        btn.classList.add('is-done');
+        setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1600);
       } catch {
-        window.getSelection()?.selectAllChildren(link);
+        const v = btn.parentElement?.querySelector('.cc-value');
+        if (v) window.getSelection()?.selectAllChildren(v);
       }
     });
-    wrap.append(link, copy);
-    btn.replaceWith(wrap);
-    link.focus();
   });
 }
 

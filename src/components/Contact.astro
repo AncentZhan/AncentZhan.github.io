@@ -1,22 +1,44 @@
 ---
 import { t, type Lang } from '../i18n/ui';
 import { getProfile } from '../data/load';
+import { ICONS } from '../data/icons';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const p = getProfile(lang);
+const L = p.links;
+
+// 聯絡方式並列：LinkedIn 開新頁；Email 可點寄信；每一項都能一鍵複製
+const items = [
+  { key: 'linkedin', label: s['contact.linkedin'], value: L.linkedin.replace(/\/$/, '').split('/').pop() || '', href: L.linkedin, copy: L.linkedin, ext: true },
+  { key: 'email', label: s['contact.email'], value: L.email, href: `mailto:${L.email}`, copy: L.email, ext: false },
+  { key: 'whatsapp', label: s['contact.whatsapp'], value: L.whatsapp, href: '', copy: L.whatsapp, ext: false },
+  { key: 'wechat', label: s['contact.wechat'], value: L.wechat, href: '', copy: L.wechat, ext: false },
+].filter((x) => x.value);
 ---
 <section id="contact" class="section contact" data-morph="3" data-dim="0.8">
   <div class="wrap">
     <p class="kicker" data-reveal>/contact</p>
     <h2 class="h2 slogan" data-split-scroll>{s['contact.title'].split('\n').map((line) => <span class="slogan-line">{line}</span>)}</h2>
     <p class="lead" data-reveal>{s['contact.lead']}</p>
-    <div class="contact-actions" data-reveal>
-      <a class="btn primary" href={p.links.linkedin} target="_blank" rel="noopener noreferrer me">{s['contact.linkedin']} ↗</a>
-      <!-- Email 以反轉 base64 片段存放，點擊才組回，原始碼沒有可爬的地址 -->
-      <button class="btn" type="button" data-email={JSON.stringify(p.links.email)}
-        data-copy={s['contact.copy']} data-copied={s['contact.copied']}>{s['contact.email']}</button>
-    </div>
+    <ul class="contact-grid" data-reveal>
+      {items.map((x) => (
+        <li class={`cc cc-${x.key}`}>
+          <span class="cc-head">
+            <svg class="cc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={ICONS[x.key]} /></svg>
+            <span class="cc-label mono">{x.label}</span>
+          </span>
+          {x.href
+            ? <a class="cc-value" href={x.href} target={x.ext ? '_blank' : undefined} rel={x.ext ? 'noopener noreferrer me' : undefined}>
+                {/* 太窄時只在 @ 後換行，不在單字中間斷開 */}
+                {x.value.split('@').map((part, i) => <>{i > 0 && <>@<wbr /></>}{part}</>)}{x.ext && ' ↗'}
+              </a>
+            : <span class="cc-value">{x.value}</span>}
+          <button class="pill cc-copy" type="button" data-copy-text={x.copy}
+            data-copied={s['contact.copied']} aria-label={`${s['contact.copy']} ${x.label}`}>{s['contact.copy']}</button>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
